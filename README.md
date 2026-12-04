@@ -43,18 +43,8 @@ Extract the downloaded archive into a temporary directory and install only the r
 
 ```unzip /path/to/packagekit-1.4.1-debs.zip```
 
-```sudo apt install \```
-
-  ```./packagekit_1.4.1*.deb \```
-  
-  ```./packagekit-tools_1.4.1*.deb \```
-  
-  ```./libpackagekit-glib2-18_1.4.1*.deb \```
-  
-  ```./gir1.2-packagekitglib-1.0_1.4.1*.deb \```
-  
-  ```./gstreamer1.0-packagekit_1.4.1*.deb```
-
+```sudo apt install ./packagekit_1.4.1*.deb ./packagekit-tools_1.4.1*.deb ./libpackagekit-glib2-18_1.4.1*.deb ./gir1.2-packagekitglib-1.0_1.4.1*.deb ./gstreamer1.0-packagekit_1.4.1*.deb```
+ 
 Restart the daemon and verify the installation:
 
 ```bash```
@@ -83,17 +73,8 @@ If you ever need to revert to the official Linux Mint / Ubuntu packages:
 
 ```sudo apt-mark unhold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit```
 
-```sudo apt install --allow-downgrades \```
+```sudo apt install --allow-downgrades packagekit=1.2.8-2ubuntu1.2 packagekit-tools=1.2.8-2ubuntu1.2 libpackagekit-glib2-18=1.2.8-2ubuntu1.2 gir1.2-packagekitglib-1.0=1.2.8-2ubuntu1.2 gstreamer1.0-packagekit=1.2.8-2ubuntu1.2```
 
-  ```packagekit=1.2.8-2ubuntu1.2 \```
-  
-  ```packagekit-tools=1.2.8-2ubuntu1.2 \```
-  
-  ```libpackagekit-glib2-18=1.2.8-2ubuntu1.2 \```
-  
-  ```gir1.2-packagekitglib-1.0=1.2.8-2ubuntu1.2 \```
-  
-  ```gstreamer1.0-packagekit=1.2.8-2ubuntu1.2```
 
 License
 
