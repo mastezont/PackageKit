@@ -17,7 +17,7 @@ jobs:
 
       - name: Установить инструменты сборки deb и зависимости
         run: |
-          sudo apt-get install -y dpkg-dev devscripts debhelper wget xz-utils quilt
+          sudo apt-get install -y dpkg-dev devscripts debhelper wget xz-utils quilt libjansson-dev
           sudo apt-get build-dep -y packagekit
 
       - name: Скачать исходники 1.4.1, проверить SHA256 и взять debian/ из Ubuntu 24.04
