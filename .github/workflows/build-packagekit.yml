@@ -43,6 +43,13 @@ jobs:
         working-directory: build-dir/PackageKit-1.4.1
         run: |
           rm -rf debian/patches
+          
+          # Заменяем старые pkcon и pkmon на новый pkgcli в packagekit-tools
+          printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\n" > debian/packagekit-tools.install
+          
+          # Делаем путь к заголовочным файлам универсальным (под любую подпапку в PackageKit/)
+          sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/PackageKit/*|g' debian/libpackagekit-glib2-dev.install
+          
           dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.2"
 
       - name: Собрать .deb пакеты
