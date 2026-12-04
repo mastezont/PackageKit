@@ -21,11 +21,12 @@ The GitHub Actions pipeline (.github/workflows/build-packagekit.yml) runs on ubu
 
 	• Drops the obsolete 1.2.8 symbols table (debian/*.symbols) so dpkg-gensymbols generates an accurate symbol list for 1.4.1.
 
-	• Updates packagekit-tools.install to package the new pkgcli binary, man page, and bash-completion script (replacing legacy pkcon and pkmon).
+	• Updates packagekit-tools.install to package the new pkgcli binary, man page, and bash-completion script (replacing legacy pkcon
+      and pkmon).
 
 	• Updates header paths in libpackagekit-glib2-dev.install.
 
-5. Builds binary .deb packages using dpkg-buildpackage -us -uc -b and uploads them to GitHub Actions Artifacts.
+6. Builds binary .deb packages using dpkg-buildpackage -us -uc -b and uploads them to GitHub Actions Artifacts.
 
 How to Build
 
