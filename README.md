@@ -41,12 +41,12 @@ sudo apt install \
   ./libpackagekit-glib2-18_1.4.1*.deb \
   ./gir1.2-packagekitglib-1.0_1.4.1*.deb \
   ./gstreamer1.0-packagekit_1.4.1*.deb
-Используйте код с осторожностью.
+
 Restart the daemon and verify the installation:
 bash
 sudo systemctl restart packagekit
 pkgcli --version
-Используйте код с осторожностью.
+
 (Optional) Hold the installed packages to prevent unintended overwrites during apt operations:
 bash
 sudo apt-mark hold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
