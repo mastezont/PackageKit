@@ -25,7 +25,7 @@ The GitHub Actions pipeline (.github/workflows/build-packagekit.yml) runs on ubu
 How to Build
 
 1. Fork or clone this repository.
-2. Go to the Actions tab -> select Build PackageKit 1.4.1 .deb for Linux Mint 22.2 -> click Run workflow.
+2. Go to the Actions tab -> select Build PackageKit 1.4.1 .deb for Linux Mint 22.x -> click Run workflow.
 3. Once completed, download the packagekit-1.4.1-debs archive from the Artifacts section at the bottom of the workflow run page.
 
 Installation (Linux Mint 22.x / Ubuntu 24.04)
@@ -34,8 +34,8 @@ Extract the downloaded archive into a temporary directory and install only the r
 
 ```bash```
 
-mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
-unzip /path/to/packagekit-1.4.1-debs.zip
+```mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
+unzip /path/to/packagekit-1.4.1-debs.zip```
 
 sudo apt install \
   ./packagekit_1.4.1*.deb \
