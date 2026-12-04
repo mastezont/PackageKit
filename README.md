@@ -1,2 +1,2 @@
 # PackageKit
-Сборка PackageKit 1.4.1 под ubuntu 24.04
+Build PackageKit 1.4.1 .deb for Linux Mint 22.2
