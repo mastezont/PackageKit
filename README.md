@@ -31,7 +31,7 @@ How to Build
 Installation (Linux Mint 22.x / Ubuntu 24.04)
 
 Extract the downloaded archive into a temporary directory and install only the runtime packages (skipping -dev and -doc packages unless needed):
-```bash
+```bash```
 mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
 unzip /path/to/packagekit-1.4.1-debs.zip
 
