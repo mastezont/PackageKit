@@ -22,8 +22,8 @@ jobs:
 
       - name: Download 1.4.1 sources, verify SHA256, and fetch debian/ from Ubuntu 24.04
         env:
-          PK_URL: "ВСТАВЬТЕ_СЮДА_PK_URL_ИЗ_ВАШЕГО_ФАЙЛА"
-          PK_SHA_URL: "ВСТАВЬТЕ_СЮДА_PK_SHA_URL_ИЗ_ВАШЕГО_ФАЙЛА"
+          PK_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz
+          PK_SHA_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz.sha256sum
           PK_FILE: "PackageKit-1.4.1.tar.xz"
         run: |
           mkdir build-dir && cd build-dir
