@@ -44,6 +44,9 @@ jobs:
         run: |
           rm -rf debian/patches
           
+          # Удаляем старую таблицу символов от версии 1.2.8, чтобы сгенерировалась актуальная для 1.4.1
+          rm -f debian/*.symbols
+          
           # Заменяем старые pkcon и pkmon на новый pkgcli (включая man и bash-completion)
           printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\nusr/share/bash-completion/completions/pkgcli\n" > debian/packagekit-tools.install
           
