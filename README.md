@@ -31,7 +31,7 @@ How to Build
 Installation (Linux Mint 22.x / Ubuntu 24.04)
 
 Extract the downloaded archive into a temporary directory and install only the runtime packages (skipping -dev and -doc packages unless needed):
-bash
+```bash
 mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
 unzip /path/to/packagekit-1.4.1-debs.zip
 
@@ -43,12 +43,12 @@ sudo apt install \
   ./gstreamer1.0-packagekit_1.4.1*.deb
 
 Restart the daemon and verify the installation:
-bash
+```bash
 sudo systemctl restart packagekit
 pkgcli --version
 
 (Optional) Hold the installed packages to prevent unintended overwrites during apt operations:
-bash
+```bash
 sudo apt-mark hold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
 
 
