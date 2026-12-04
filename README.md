@@ -34,15 +34,15 @@ Extract the downloaded archive into a temporary directory and install only the r
 
 ```bash```
 
-```mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
-unzip /path/to/packagekit-1.4.1-debs.zip
+```mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1```
+```unzip /path/to/packagekit-1.4.1-debs.zip```
 
-sudo apt install \
-  ./packagekit_1.4.1*.deb \
-  ./packagekit-tools_1.4.1*.deb \
-  ./libpackagekit-glib2-18_1.4.1*.deb \
-  ./gir1.2-packagekitglib-1.0_1.4.1*.deb \
-  ./gstreamer1.0-packagekit_1.4.1*.deb```
+```sudo apt install \```
+  ```./packagekit_1.4.1*.deb \```
+  ```./packagekit-tools_1.4.1*.deb \```
+  ```./libpackagekit-glib2-18_1.4.1*.deb \```
+  ```./gir1.2-packagekitglib-1.0_1.4.1*.deb \```
+  ```./gstreamer1.0-packagekit_1.4.1*.deb```
 
 Restart the daemon and verify the installation:
 
