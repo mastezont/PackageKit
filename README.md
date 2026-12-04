@@ -13,7 +13,7 @@ What the Workflow Does
 
 The GitHub Actions pipeline (.github/workflows/build-packagekit.yml) runs on ubuntu-24.04 and performs the following steps:
 1. Enables deb-src repositories and installs standard build dependencies (apt-get build-dep packagekit) plus new dependencies required by 1.4.x (libjansson-dev, docbook-xsl-ns).
-2. Downloads the official PackageKit-1.4.1.tar.xz tarball from [Freedesktop.org](https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz) and verifies its SHA-256 checksum.
+2. Downloads the official PackageKit-1.4.1.tar.xz tarball from [Freedesktop.org](https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz) and verifies its [SHA-256](https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz.sha256sum) checksum.
 3. Fetches the debian/ packaging directory from the stock Ubuntu 24.04 packagekit source package.
 4. Adapts the packaging metadata for version 1.4.1:
    
