@@ -44,14 +44,11 @@ jobs:
         run: |
           rm -rf debian/patches
           
-          # Заменяем старые pkcon и pkmon на новый pkgcli в packagekit-tools
-          printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\n" > debian/packagekit-tools.install
+          # Заменяем старые pkcon и pkmon на новый pkgcli (включая man и bash-completion)
+          printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\nusr/share/bash-completion/completions/pkgcli\n" > debian/packagekit-tools.install
           
           # Автоматически подхватываем любую структуру папок внутри usr/include
           sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
-          
-          # Выводим в лог список всех установленных файлов, чтобы сразу видеть, если чего-то не хватает
-          sed -i '/dh_install/i \	find debian/tmp -maxdepth 4' debian/rules
           
           dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.2"
 
