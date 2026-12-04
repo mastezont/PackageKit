@@ -1,4 +1,4 @@
-name: Build PackageKit 1.4.1 .deb for Linux Mint 22.2
+name: Build PackageKit 1.4.1 .deb for Linux Mint 22.x / Ubuntu 24.04
 
 on:
   workflow_dispatch:
@@ -10,20 +10,20 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Включить deb-src репозитории
+      - name: Enable deb-src repositories
         run: |
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update
 
-      - name: Установить инструменты сборки deb и зависимости
+      - name: Install deb build tools and dependencies
         run: |
           sudo apt-get install -y dpkg-dev devscripts debhelper wget xz-utils quilt libjansson-dev docbook-xsl-ns
           sudo apt-get build-dep -y packagekit
 
-      - name: Скачать исходники 1.4.1, проверить SHA256 и взять debian/ из Ubuntu 24.04
+      - name: Download 1.4.1 sources, verify SHA256, and fetch debian/ from Ubuntu 24.04
         env:
-          PK_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz
-          PK_SHA_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz.sha256sum
+          PK_URL: "ВСТАВЬТЕ_СЮДА_PK_URL_ИЗ_ВАШЕГО_ФАЙЛА"
+          PK_SHA_URL: "ВСТАВЬТЕ_СЮДА_PK_SHA_URL_ИЗ_ВАШЕГО_ФАЙЛА"
           PK_FILE: "PackageKit-1.4.1.tar.xz"
         run: |
           mkdir build-dir && cd build-dir
@@ -39,28 +39,28 @@ jobs:
           apt-get source packagekit
           cp -r packagekit-1.*/debian PackageKit-1.4.1/
 
-      - name: Адаптировать debian/ под версию 1.4.1
+      - name: Adapt debian/ packaging metadata for 1.4.1
         working-directory: build-dir/PackageKit-1.4.1
         run: |
           rm -rf debian/patches
           
-          # Удаляем старую таблицу символов от версии 1.2.8, чтобы сгенерировалась актуальная для 1.4.1
+          # Remove 1.2.8 symbols table so dpkg-gensymbols generates an updated one for 1.4.1
           rm -f debian/*.symbols
           
-          # Заменяем старые pkcon и pkmon на новый pkgcli (включая man и bash-completion)
+          # Replace legacy pkcon and pkmon with pkgcli (including man page and bash-completion)
           printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\nusr/share/bash-completion/completions/pkgcli\n" > debian/packagekit-tools.install
           
-          # Автоматически подхватываем любую структуру папок внутри usr/include
+          # Match updated header directory structure under usr/include
           sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
           
           dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.2"
 
-      - name: Собрать .deb пакеты
+      - name: Build .deb packages
         working-directory: build-dir/PackageKit-1.4.1
         run: |
           dpkg-buildpackage -us -uc -b
 
-      - name: Загрузить готовые .deb пакеты в Artifacts
+      - name: Upload built .deb packages to Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: packagekit-1.4.1-debs
