@@ -16,10 +16,15 @@ The GitHub Actions pipeline (.github/workflows/build-packagekit.yml) runs on ubu
 2. Downloads the official PackageKit-1.4.1.tar.xz tarball from [Freedesktop.org](https://www.freedesktop.org/software/PackageKit/releases) and verifies its SHA-256 checksum.
 3. Fetches the debian/ packaging directory from the stock Ubuntu 24.04 packagekit source package.
 4. Adapts the packaging metadata for version 1.4.1:
+   
 	• Removes outdated Ubuntu 1.2.8 patches (debian/patches).
+
 	• Drops the obsolete 1.2.8 symbols table (debian/*.symbols) so dpkg-gensymbols generates an accurate symbol list for 1.4.1.
+
 	• Updates packagekit-tools.install to package the new pkgcli binary, man page, and bash-completion script (replacing legacy pkcon and pkmon).
+
 	• Updates header paths in libpackagekit-glib2-dev.install.
+
 5. Builds binary .deb packages using dpkg-buildpackage -us -uc -b and uploads them to GitHub Actions Artifacts.
 
 How to Build
