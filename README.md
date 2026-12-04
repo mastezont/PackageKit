@@ -1,6 +1,6 @@
 # PackageKit
 
-PackageKit 1.4.1.deb Builder for Linux Mint 22.x / Ubuntu 24.04 (Noble)
+PackageKit 1.4.1 deb Builder for Linux Mint 22.x / Ubuntu 24.04 (Noble)
 
 Automated GitHub Actions workflow to compile upstream PackageKit 1.4.1 from official sources and package it as clean .deb packages compatible with Linux Mint 22.x (Wilma / Xia / Zara) and Ubuntu 24.04 LTS (Noble Numbat).
 
@@ -32,6 +32,7 @@ Installation (Linux Mint 22.x / Ubuntu 24.04)
 
 Extract the downloaded archive into a temporary directory and install only the runtime packages (skipping -dev and -doc packages unless needed):
 ```bash```
+
 mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
 unzip /path/to/packagekit-1.4.1-debs.zip
 
@@ -43,12 +44,14 @@ sudo apt install \
   ./gstreamer1.0-packagekit_1.4.1*.deb
 
 Restart the daemon and verify the installation:
-```bash
+```bash```
+
 sudo systemctl restart packagekit
 pkgcli --version
 
 (Optional) Hold the installed packages to prevent unintended overwrites during apt operations:
-```bash
+```bash```
+
 sudo apt-mark hold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
 
 
@@ -60,7 +63,8 @@ Important Notes & Caveats
 Rollback to Stock Packages
 
 If you ever need to revert to the official Linux Mint / Ubuntu packages:
-bash
+```bash```
+
 sudo apt-mark unhold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
 
 sudo apt install --allow-downgrades \
