@@ -1,0 +1,57 @@
+name: Build PackageKit 1.4.1 .deb for Linux Mint 22.2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Включить deb-src репозитории
+        run: |
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update
+
+      - name: Установить инструменты сборки deb и зависимости
+        run: |
+          sudo apt-get install -y dpkg-dev devscripts debhelper wget xz-utils quilt
+          sudo apt-get build-dep -y packagekit
+
+      - name: Скачать исходники 1.4.1, проверить SHA256 и взять debian/ из Ubuntu 24.04
+        env:
+          PK_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz
+          PK_SHA_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz.sha256sum
+          PK_FILE: "PackageKit-1.4.1.tar.xz"
+        run: |
+          mkdir build-dir && cd build-dir
+          
+          wget -O "${PK_FILE}" "${PK_URL}"
+          wget -O "${PK_FILE}.sha256sum" "${PK_SHA_URL}"
+          
+          sha256sum -c "${PK_FILE}.sha256sum"
+          
+          mv "${PK_FILE}" packagekit_1.4.1.orig.tar.xz
+          tar -xf packagekit_1.4.1.orig.tar.xz
+          
+          apt-get source packagekit
+          cp -r packagekit-1.*/debian PackageKit-1.4.1/
+
+      - name: Адаптировать debian/ под версию 1.4.1
+        working-directory: build-dir/PackageKit-1.4.1
+        run: |
+          rm -rf debian/patches
+          dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.2"
+
+      - name: Собрать .deb пакеты
+        working-directory: build-dir/PackageKit-1.4.1
+        run: |
+          dpkg-buildpackage -us -uc -b
+
+      - name: Загрузить готовые .deb пакеты в Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: packagekit-1.4.1-debs
+          path: build-dir/*.deb
