@@ -36,7 +36,7 @@ The GitHub Actions pipeline (`.github/workflows/build-packagekit.yml`) runs on `
 
 ## Installation (Linux Mint 22.x / Ubuntu 24.04)
 
-Extract the downloaded archive into a temporary directory and install only the runtime packages (skipping `-dev` and `-doc` packages unless needed):
+Download the prebuilt `packagekit-1.4.1-debs.zip` archive from the [Releases page](https://github.com/mastezont/PackageKit/releases) (or build it via GitHub Actions), extract it into a temporary directory, and install only the runtime packages (skipping `-dev` and `-doc` packages unless needed):
 
 ```bash
 mkdir ~/pk-1.4.1 && cd ~/pk-1.4.1
