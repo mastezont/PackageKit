@@ -4,7 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
-
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      
 jobs:
   build-deb:
     runs-on: ubuntu-24.04
