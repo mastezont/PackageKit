@@ -64,12 +64,19 @@ sudo apt-mark hold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-pac
 
 ## Rollback to Stock Packages
 
-If you ever need to revert to the official Linux Mint / Ubuntu packages:
+If you ever need to revert to the official Linux Mint or Ubuntu packages, unhold the packages first and downgrade them to the highest-priority version available in your system's repositories:
 
 ```bash
-sudo apt-mark unhold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
-sudo apt install --allow-downgrades -t noble packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit
+PKGS="packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit"
+sudo apt-mark unhold $PKGS
+
+VER=$(apt-cache policy packagekit | awk '/^     [^ ]/ {print $1; exit}')
+sudo apt install --allow-downgrades $(printf "%s=$VER " $PKGS)
+
+sudo systemctl restart packagekit
 ```
+
+*(Note: This automatically picks the highest-priority repository version for your OS, such as `1.2.8+mint3+wilma` on Linux Mint 22.x or `1.2.8-2ubuntu1.5` on Ubuntu 24.04.)*
 
 ## License
 
