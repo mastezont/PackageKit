@@ -1,4 +1,4 @@
-name: Build PackageKit 1.4.1 .deb for Linux Mint 22.x / Ubuntu 24.04.
+name: Build PackageKit 1.4.1 .deb for Linux Mint 22.x / Ubuntu 24.04
 
 on:
   workflow_dispatch:
