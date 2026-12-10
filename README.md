@@ -31,7 +31,7 @@ The GitHub Actions pipeline (`.github/workflows/build-packagekit.yml`) runs on `
 ## How to Build
 
 1. Fork or clone this repository.
-2. Go to the **Actions** tab → select **Build PackageKit 1.4.1 .deb for Linux Mint 22.x** → click **Run workflow**.
+2. Go to the **Actions** tab → select **Build PackageKit 1.4.1 .deb for Linux Mint 22.x / Ubuntu 24.04** → click **Run workflow**.
 3. Once completed, download the `packagekit-1.4.1-debs` archive from the **Artifacts** section at the bottom of the workflow run page.
 
 ## Installation (Linux Mint 22.x / Ubuntu 24.04)
@@ -70,7 +70,7 @@ If you ever need to revert to the official Linux Mint or Ubuntu packages, unhold
 PKGS="packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit"
 sudo apt-mark unhold $PKGS
 
-VER=$(apt-cache policy packagekit | awk '/^     [^ ]/ {print $1; exit}')
+VER=$(apt-cache madison packagekit | awk -F'|' '!/1\.4\.1/ {gsub(/ /,"",$2); print $2; exit}')
 sudo apt install --allow-downgrades $(printf "%s=$VER " $PKGS)
 
 sudo systemctl restart packagekit
