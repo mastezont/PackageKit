@@ -61,7 +61,7 @@ jobs:
           # Match updated header directory structure under usr/include
           sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
 
-          dch -v "1.4.1-1+noble" -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
+          dch -v "1.4.1-1ubuntu24.04" -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
 
       - name: Build .deb packages
         working-directory: build-dir/PackageKit-1.4.1
