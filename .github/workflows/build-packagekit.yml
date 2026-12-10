@@ -7,6 +7,9 @@ on:
     paths:
       - '.github/workflows/build-packagekit.yml'
 
+permissions:
+  contents: read
+
 jobs:
   build-deb:
     runs-on: ubuntu-24.04
@@ -58,7 +61,7 @@ jobs:
           # Match updated header directory structure under usr/include
           sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
 
-          dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
+          dch -v "1.4.1-1~noble${{ github.run_number }}" -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
 
       - name: Build .deb packages
         working-directory: build-dir/PackageKit-1.4.1
@@ -70,3 +73,4 @@ jobs:
         with:
           name: packagekit-1.4.1-debs
           path: build-dir/*.deb
+          if-no-files-found: error
