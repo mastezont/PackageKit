@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
-    pathse:
+    paths:
       - '.github/workflows/build-packagekit.yml'
-      
+
 jobs:
   build-deb:
     runs-on: ubuntu-24.04
@@ -29,33 +29,36 @@ jobs:
           PK_FILE: "PackageKit-1.4.1.tar.xz"
         run: |
           mkdir build-dir && cd build-dir
-          
+
           wget -O "${PK_FILE}" "${PK_URL}"
           wget -O "${PK_FILE}.sha256sum" "${PK_SHA_URL}"
-          
+
           sha256sum -c "${PK_FILE}.sha256sum"
-          
+
           mv "${PK_FILE}" packagekit_1.4.1.orig.tar.xz
           tar -xf packagekit_1.4.1.orig.tar.xz
-          
+
           apt-get source packagekit
           cp -r packagekit-1.*/debian PackageKit-1.4.1/
 
       - name: Adapt debian/ packaging metadata for 1.4.1
         working-directory: build-dir/PackageKit-1.4.1
+        env:
+          DEBFULLNAME: "GitHub Actions Builder"
+          DEBEMAIL: "actions@github.com"
         run: |
           rm -rf debian/patches
-          
+
           # Remove 1.2.8 symbols table so dpkg-gensymbols generates an updated one for 1.4.1
           rm -f debian/*.symbols
-          
+
           # Replace legacy pkcon and pkmon with pkgcli (including man page and bash-completion)
           printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\nusr/share/bash-completion/completions/pkgcli\n" > debian/packagekit-tools.install
-          
+
           # Match updated header directory structure under usr/include
           sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
-          
-          dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.2"
+
+          dch -v 1.4.1-1mint22.2 -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
 
       - name: Build .deb packages
         working-directory: build-dir/PackageKit-1.4.1
