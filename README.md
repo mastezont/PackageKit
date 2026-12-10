@@ -64,19 +64,19 @@ sudo apt-mark hold packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-pac
 
 ## Rollback to Stock Packages
 
-If you ever need to revert to the official Linux Mint or Ubuntu packages, unhold the packages first and downgrade them to the highest-priority version available in your system's repositories:
+If you ever need to revert to the official Linux Mint or Ubuntu packages, unhold the packages first (if you held them earlier) and downgrade only the installed ones to the newest version available in your system's repositories:
 
 ```bash
-PKGS="packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit"
+PKGS=$(dpkg-query -W -f='${Package}\n' packagekit packagekit-tools libpackagekit-glib2-18 gir1.2-packagekitglib-1.0 gstreamer1.0-packagekit 2>/dev/null)
 sudo apt-mark unhold $PKGS
 
-VER=$(apt-cache madison packagekit | awk -F'|' '!/1\.4\.1/ {gsub(/ /,"",$2); print $2; exit}')
+VER=$(apt-cache madison packagekit | awk -F'|' '!/1\.4\.1/ {gsub(/ /,"",$2); print $2}' | sort -Vr | head -n 1)
 sudo apt install --allow-downgrades $(printf "%s=$VER " $PKGS)
 
 sudo systemctl restart packagekit
 ```
 
-*(Note: This automatically picks the highest-priority repository version for your OS, such as `1.2.8+mint3+wilma` on Linux Mint 22.x or `1.2.8-2ubuntu1.5` on Ubuntu 24.04.)*
+*(Note: This automatically detects which of the PackageKit packages are currently installed and downgrades them to the latest stock repository version for your OS, such as `1.2.8-2ubuntu1.5` on Linux Mint 22.x / Ubuntu 24.04.)*
 
 ## License
 
