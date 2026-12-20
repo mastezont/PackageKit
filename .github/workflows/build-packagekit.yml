@@ -1,0 +1,76 @@
+name: Build PackageKit 1.4.1 .deb for Linux Mint 22.x / Ubuntu 24.04
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - '.github/workflows/build-packagekit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Enable deb-src repositories
+        run: |
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update
+
+      - name: Install deb build tools and dependencies
+        run: |
+          sudo apt-get install -y dpkg-dev devscripts debhelper wget xz-utils quilt libjansson-dev docbook-xsl-ns
+          sudo apt-get build-dep -y packagekit
+
+      - name: Download 1.4.1 sources, verify SHA256, and fetch debian/ from Ubuntu 24.04
+        env:
+          PK_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz
+          PK_SHA_URL: https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz.sha256sum
+          PK_FILE: "PackageKit-1.4.1.tar.xz"
+        run: |
+          mkdir build-dir && cd build-dir
+
+          wget -O "${PK_FILE}" "${PK_URL}"
+          wget -O "${PK_FILE}.sha256sum" "${PK_SHA_URL}"
+
+          sha256sum -c "${PK_FILE}.sha256sum"
+
+          mv "${PK_FILE}" packagekit_1.4.1.orig.tar.xz
+          tar -xf packagekit_1.4.1.orig.tar.xz
+
+          apt-get source packagekit
+          cp -r packagekit-1.*/debian PackageKit-1.4.1/
+
+      - name: Adapt debian/ packaging metadata for 1.4.1
+        working-directory: build-dir/PackageKit-1.4.1
+        env:
+          DEBFULLNAME: "GitHub Actions Builder"
+          DEBEMAIL: "actions@github.com"
+        run: |
+          rm -rf debian/patches
+
+          # Remove 1.2.8 symbols table so dpkg-gensymbols generates an updated one for 1.4.1
+          rm -f debian/*.symbols
+
+          # Replace legacy pkcon and pkmon with pkgcli (including man page and bash-completion)
+          printf "usr/bin/pkgcli\nusr/share/man/man1/pkgcli.1\nusr/share/bash-completion/completions/pkgcli\n" > debian/packagekit-tools.install
+
+          # Match updated header directory structure under usr/include
+          sed -i 's|usr/include/PackageKit/packagekit-glib2/\*|usr/include/*|g' debian/libpackagekit-glib2-dev.install
+
+          dch -v "1.4.1-1ubuntu24.04" -D noble "Upstream release 1.4.1 built for Linux Mint 22.x / Ubuntu 24.04"
+
+      - name: Build .deb packages
+        working-directory: build-dir/PackageKit-1.4.1
+        run: |
+          dpkg-buildpackage -us -uc -b
+
+      - name: Upload built .deb packages to Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: packagekit-1.4.1-debs
+          path: build-dir/*.deb
+          if-no-files-found: error
